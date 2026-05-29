@@ -1,0 +1,73 @@
+﻿@rendermode InteractiveServer
+
+<div style="max-width:500px; margin:20px auto; padding:20px; border:2px solid #007bff; border-radius:10px; background-color:#f0f8ff;">
+    <h3>Анкета пользователя</h3>
+    
+    <div style="margin-bottom:15px;">
+        <label>Имя:</label>
+        <input type="text" class="form-control" value="@userName" @oninput="OnNameInput" />
+    </div>
+    
+    <div style="margin-bottom:15px;">
+        <label>Возраст:</label>
+        <input type="number" class="form-control" value="@userAge" @oninput="OnAgeInput" />
+    </div>
+    
+    <div style="margin-bottom:15px;">
+        <label>Пол:</label>
+        <div>
+            <input type="radio" id="male" value="Мужской" @onchange="SetMale" checked="@(userGender == "Мужской")" />
+            <label for="male">Мужской</label>
+            
+            <input type="radio" id="female" value="Женский" @onchange="SetFemale" checked="@(userGender == "Женский")" />
+            <label for="female">Женский</label>
+        </div>
+    </div>
+    
+    <div style="margin-bottom:20px;">
+        <button class="btn btn-danger" @onclick="ResetForm">Сбросить форму</button>
+    </div>
+</div>
+
+<div style="max-width:500px; margin:20px auto; padding:20px; border:2px solid #28a745; border-radius:10px; background-color:#f0fff0;">
+    <h4>Введенные данные:</h4>
+    <p><strong>Имя:</strong> @userName</p>
+    <p><strong>Возраст:</strong> @userAge</p>
+    <p><strong>Пол:</strong> @userGender</p>
+</div>
+
+@code {
+    private string userName = string.Empty;
+    private int userAge = 18;
+    private string userGender = "Мужской";
+
+    private void OnNameInput(ChangeEventArgs e)
+    {
+        userName = e.Value?.ToString() ?? string.Empty;
+    }
+
+    private void OnAgeInput(ChangeEventArgs e)
+    {
+        if (int.TryParse(e.Value?.ToString(), out int age))
+        {
+            userAge = age;
+        }
+    }
+
+    private void SetMale()
+    {
+        userGender = "Мужской";
+    }
+
+    private void SetFemale()
+    {
+        userGender = "Женский";
+    }
+
+    private void ResetForm()
+    {
+        userName = string.Empty;
+        userAge = 18;
+        userGender = "Мужской";
+    }
+}
